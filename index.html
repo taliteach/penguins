@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>כניסה ליחידת התוכן - פינגווינים</title>
+    <style>
+        :root {
+            --primary-blue: #0288d1;
+            --accent-purple: #9c27b0;
+            --bg-color: #f0f4f8;
+            --text-color: #333;
+            --border-color: #cbd5e1;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .login-box {
+            background: white;
+            padding: 50px 40px 30px 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            border: 1px solid var(--border-color);
+            max-width: 450px;
+            width: 90%;
+            position: relative;
+        }
+
+        /* עיצוב התמונה שלך */
+        .profile-pic {
+            position: absolute;
+            top: -40px;
+            left: 20px;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+            background: #eee;
+        }
+        
+        .profile-pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+        }
+
+        h1 {
+            color: var(--primary-blue);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+        
+        .sub-title {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            color: #555;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 50px;
+            font-size: 1.1rem;
+            text-align: center;
+            outline: none;
+            transition: 0.3s;
+            box-sizing: border-box;
+        }
+        
+        input:focus { border-color: var(--accent-purple); }
+
+        button {
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 15px 45px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+        }
+        
+        button:hover { 
+            background: var(--accent-purple);
+            transform: translateY(-2px); 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2); 
+        }
+
+        .error-msg {
+            color: #f44336;
+            margin-top: 15px;
+            font-weight: bold;
+            display: none;
+        }
+
+        footer {
+            margin-top: 40px;
+            font-size: 0.85rem;
+            color: #666;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+        .heart { color: var(--accent-purple); }
+    </style>
+</head>
+<body>
+
+<div class="login-box">
+    <div class="profile-pic">
+        <img src="my_photo.jpg" alt="טלי צרפתי פישר">
+    </div>
+
+    <h1>ברוכים הבאים<br>"לממלכת הפינגווינים"</h1>
+    <p class="sub-title">אנא הקלידו את הסיסמה שקיבלתם:</p>
+    
+    <input type="password" id="passCode" placeholder="הקלידו את הקוד כאן...">
+    <button onclick="checkPass()">כניסה לממלכה ❄️</button>
+    
+    <div id="error" class="error-msg">קוד לא נכון, נסו שוב...</div>
+
+    <footer>
+        מוגש ב-<span class="heart">💜</span> טלי צרפתי פישר - יוצרת חוויה בלמידה
+    </footer>
+</div>
+
+<script>
+    function checkPass() {
+        const code = document.getElementById('passCode').value.toLowerCase().trim();
+        const correctCode = "talipenguins"; // הסיסמה החדשה
+
+        if (code === correctCode) {
+            // מוביל לדף התפריט הראשי של הפינגווינים
+            window.location.href = "penguins_index.html"; 
+        } else {
+            document.getElementById('error').style.display = 'block';
+            document.getElementById('passCode').value = '';
+        }
+    }
+
+    // מאפשר לחיצה על Enter במקלדת כדי להיכנס
+    document.getElementById('passCode').addEventListener('keypress', function (e) {
+        if (e.key === 'Enter') {
+            checkPass();
+        }
+    });
+</script>
+
+</body>
+</html>
