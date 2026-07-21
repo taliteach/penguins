@@ -3,165 +3,306 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>כניסה ליחידת התוכן - פינגווינים</title>
+    <title>אוצר מילים - פינגווינים</title>
     <style>
-        :root {
-            --primary-blue: #0288d1;
-            --accent-purple: #9c27b0;
-            --bg-color: #f0f4f8;
-            --text-color: #333;
-            --border-color: #cbd5e1;
-        }
-
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
+            background-color: #f0f2f5;
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
-            height: 100vh;
+            min-height: 100vh;
             margin: 0;
             padding: 20px;
-        }
-
-        .login-box {
-            background: white;
-            padding: 50px 40px 30px 40px;
-            border-radius: 30px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            text-align: center;
-            border: 1px solid var(--border-color);
-            max-width: 450px;
-            width: 90%;
-            position: relative;
-        }
-
-        /* עיצוב התמונה שלך */
-        .profile-pic {
-            position: absolute;
-            top: -40px;
-            left: 20px;
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            border: 4px solid white;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-            overflow: hidden;
-            background: #eee;
-        }
-        
-        .profile-pic img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center 20%;
-        }
-
-        h1 {
-            color: var(--primary-blue);
-            font-size: 1.8rem;
-            margin-bottom: 10px;
-            line-height: 1.2;
-        }
-        
-        .sub-title {
-            font-size: 1.1rem;
-            margin-bottom: 30px;
-            color: #555;
-        }
-
-        input {
-            width: 100%;
-            padding: 15px;
-            margin-bottom: 20px;
-            border: 2px solid var(--border-color);
-            border-radius: 50px;
-            font-size: 1.1rem;
-            text-align: center;
-            outline: none;
-            transition: 0.3s;
             box-sizing: border-box;
         }
-        
-        input:focus { border-color: var(--accent-purple); }
 
-        button {
-            background: var(--primary-blue);
+        .game-container {
+            background: white;
+            max-width: 700px;
+            width: 100%;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            text-align: center;
+            min-height: 450px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .home-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            background: white;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border: 1px solid #eee;
+            z-index: 10;
+        }
+
+        .toggle-nikud {
+            background-color: #9c27b0;
             color: white;
             border: none;
-            padding: 15px 45px;
-            border-radius: 50px;
-            font-size: 1.2rem;
-            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 12px;
             cursor: pointer;
-            transition: 0.3s;
-            width: 100%;
-        }
-        
-        button:hover { 
-            background: var(--accent-purple);
-            transform: translateY(-2px); 
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2); 
+            margin: 0 auto 20px auto;
+            font-weight: bold;
+            display: block;
         }
 
-        .error-msg {
-            color: #f44336;
-            margin-top: 15px;
+        .progress-bar {
+            margin-bottom: 20px;
             font-weight: bold;
+            color: #666;
+        }
+
+        .word-to-guess {
+            font-size: 2.8rem;
+            color: #1976D2;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .options-container {
+            display: grid;
+            gap: 15px;
+        }
+
+        .option-btn {
+            background-color: #E3F2FD;
+            border: 2px solid transparent;
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .option-btn:hover { background-color: #BBDEFB; }
+        .option-btn.correct { background-color: #C8E6C9 !important; border-color: #4CAF50; }
+        .option-btn.wrong { background-color: #FFCDD2 !important; border-color: #F44336; }
+
+        .feedback {
+            margin-top: 20px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            min-height: 40px;
+        }
+
+        .next-btn {
+            margin: 25px auto 0 auto;
+            padding: 12px 40px;
+            font-size: 1.2rem;
+            background-color: #1976D2;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
             display: none;
         }
 
-        footer {
-            margin-top: 40px;
-            font-size: 0.85rem;
-            color: #666;
-            border-top: 1px solid #eee;
-            padding-top: 15px;
-        }
-        .heart { color: var(--accent-purple); }
+        footer { margin-top: auto; padding: 20px; font-size: 0.9rem; color: #555; }
+        .heart { color: #9c27b0; }
+
+        h2.finish-title { color: #1976D2; font-size: 2.5rem; margin-bottom: 10px; }
     </style>
 </head>
 <body>
 
-<div class="login-box">
-    <div class="profile-pic">
-        <img src="my_photo.jpg" alt="טלי צרפתי פישר">
+<div class="game-container" id="game-card">
+    <a href="penguins_index.html" class="home-btn">🏠</a>
+    
+    <div id="game-content">
+        <button class="toggle-nikud" onclick="toggleNikud()">עם/בלי ניקוד</button>
+        
+        <div class="progress-bar" id="progress">מילה 1 מתוך 10</div>
+        
+        <div class="word-to-guess" id="target-word">המילה</div>
+        
+        <div class="options-container" id="options"></div>
+
+        <div class="feedback" id="feedback"></div>
+        
+        <button class="next-btn" id="next-btn" onclick="nextWord()">מילה הבאה ⏭️</button>
     </div>
-
-    <h1>ברוכים הבאים<br>"לממלכת הפינגווינים"</h1>
-    <p class="sub-title">אנא הקלידו את הסיסמה שקיבלתם:</p>
-    
-    <input type="password" id="passCode" placeholder="הקלידו את הקוד כאן...">
-    <button onclick="checkPass()">כניסה לממלכה ❄️</button>
-    
-    <div id="error" class="error-msg">קוד לא נכון, נסו שוב...</div>
-
-    <footer>
-        מוגש ב-<span class="heart">💜</span> טלי צרפתי פישר - יוצרת חוויה בלמידה
-    </footer>
 </div>
 
-<script>
-    function checkPass() {
-        const code = document.getElementById('passCode').value.toLowerCase().trim();
-        const correctCode = "talipenguins"; // הסיסמה החדשה
+<footer>
+    מוגש ב <span class="heart">💜</span> טלי צרפתי פישר - יוצרת חוויה בלמידה
+</footer>
 
-        if (code === correctCode) {
-            // מוביל לדף התפריט הראשי של הפינגווינים
-            window.location.href = "penguins_index.html"; 
+<script>
+    const vocabulary = [
+        {
+            word: { plain: "אנטארקטיקה", nikud: "אַנְטְאַרְקְטִיקָה" },
+            options: [
+                { plain: "יבשת קרה בדרום העולם", nikud: "יַבֶּשֶׁת קָרָה בִּדְרוֹם הָעוֹלָם", correct: true },
+                { plain: "מדינה באירופה", nikud: "מְדִינָה בְּאֵירוֹפָּה", correct: false },
+                { plain: "סוג של קרחון", nikud: "סוּג שֶׁל קַרְחוֹן", correct: false }
+            ]
+        },
+        {
+            word: { plain: "מתחת לאפס", nikud: "מִתַּחַת לָאֶפֶס" },
+            options: [
+                { plain: "מספר קטן מאוד", nikud: "מִסְפָּר קָטָן מְאֹד", correct: false },
+                { plain: "קור חזק מאוד שבו מים קופאים", nikud: "קֹר חָזָק מְאֹד שֶׁבּוֹ מַיִם קוֹפְאִים", correct: true },
+                { plain: "מקום עמוק באדמה", nikud: "מָקוֹם עָמֹק בָּאֲדָמָה", correct: false }
+            ]
+        },
+        {
+            word: { plain: "שכבת שומן", nikud: "שִׁכְבַת שׁוּמָן" },
+            options: [
+                { plain: "חלק מהנוצות", nikud: "חֵלֶק מֵהַנּוֹצוֹת", correct: false },
+                { plain: "שמיכה חמה", nikud: "שְׂמִיכָה חַמָּה", correct: false },
+                { plain: "חומר מתחת לעור ששומר על חום", nikud: "חֹמֶר מִתַּחַת לָעוֹר שֶׁשׁוֹמֵר עַל חֹם", correct: true }
+            ]
+        },
+        {
+            word: { plain: "צפופות", nikud: "צְפוּפוֹת" },
+            options: [
+                { plain: "קרובות מאוד אחת לשנייה", nikud: "קְרוֹבוֹת מְאֹד אַחַת לַשְּׁנִיָּה", correct: true },
+                { plain: "צבעוניות מאוד", nikud: "צִבְעוֹנִיּוֹת מְאֹד", correct: false },
+                { plain: "ארוכות ודקות", nikud: "אֲרֻכּוֹת וְדַקּוֹת", correct: false }
+            ]
+        },
+        {
+            word: { plain: "מלכדות", nikud: "מְלַכְּדוֹת" }, // תיקון טעות הניקוד
+            options: [
+                { plain: "זורקות החוצה", nikud: "זוֹרְקוֹת הַחוּצָה", correct: false },
+                { plain: "תופסות ושומרות בפנים", nikud: "תּוֹפְסוֹת וְשׁוֹמְרוֹת בִּפְנִים", correct: true },
+                { plain: "מנקות", nikud: "מְנַקּוֹת", correct: false }
+            ]
+        },
+        {
+            word: { plain: "מערכת חכמה", nikud: "מַעֲרֶכֶת חֲכָמָה" },
+            options: [
+                { plain: "מחשב קטן", nikud: "מַחְשֵׁב קָטָן", correct: false },
+                { plain: "דרך פעולה מתוחכמת של הגוף", nikud: "דֶּרֶךְ פְּעֻלָּה מְתֻחְכֶּמֶת שֶׁל הַגּוּף", correct: true },
+                { plain: "סוג של משחק", nikud: "סוּג שֶׁל מִשְׂחָק", correct: false }
+            ]
+        },
+        {
+            word: { plain: "כלי דם", nikud: "כְּלֵי דָּם" },
+            options: [
+                { plain: "צינורות שבהם זורם הדם בגוף", nikud: "צִנּוֹרוֹת שֶׁבָּהֶם זוֹרֵם הַדָּם בַּגּוּף", correct: true },
+                { plain: "כלי אוכל", nikud: "כְּלֵי אוֹכֶל", correct: false },
+                { plain: "סוג של בגד", nikud: "סוּג שֶׁל בֶּגֶד", correct: false }
+            ]
+        },
+        {
+            word: { plain: "מתחלפים", nikud: "מִתְחַלְּפִים" },
+            options: [
+                { plain: "זזים ממקום למקום זה עם זה", nikud: "זָזִים מִמָּקוֹם לְמָקוֹם זֶה עִם זֶה", correct: true },
+                { plain: "רבים אחד עם השני", nikud: "רָבִים אֶחָד עִם הַשֵּׁנִי", correct: false },
+                { plain: "ישנים", nikud: "יְשֵׁנִים", correct: false }
+            ]
+        },
+        {
+            word: { plain: "הישרדות", nikud: "הִישָׂרְדוּת" },
+            options: [
+                { plain: "היכולת להישאר בחיים בתנאים קשים", nikud: "הַיְּכֹלֶת לְהִשָּׁאֵר בַּחַיִּים בִּתְנָאִים קָשִׁים", correct: true },
+                { plain: "טיול בטבע", nikud: "טִיּוּל בַּטֶּבַע", correct: false },
+                { plain: "שינה עמוקה", nikud: "שֵׁנָה עֲמֻקָּה", correct: false }
+            ]
+        },
+        {
+            word: { plain: "חמים", nikud: "חָמִים" },
+            options: [
+                { plain: "שורף מאוד", nikud: "שׂוֹרֵף מְאֹד", correct: false },
+                { plain: "נעים וחם במידה הנכונה", nikud: "נָעִים וְחָם בַּמִּדָּה הַנְּכוֹנָה", correct: true },
+                { plain: "רטוב", nikud: "רָטוּב", correct: false }
+            ]
+        }
+    ];
+
+    let currentWordIdx = 0;
+    let isNikud = false;
+    let answered = false;
+
+    function initGame() {
+        answered = false;
+        document.getElementById('next-btn').style.display = 'none';
+        document.getElementById('feedback').innerText = '';
+        
+        const data = vocabulary[currentWordIdx];
+        document.getElementById('progress').innerText = `מילה ${currentWordIdx + 1} מתוך ${vocabulary.length}`;
+        document.getElementById('target-word').innerText = isNikud ? data.word.nikud : data.word.plain;
+        
+        const optionsDiv = document.getElementById('options');
+        optionsDiv.innerHTML = '';
+        
+        data.options.forEach((opt) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerText = isNikud ? opt.nikud : opt.plain;
+            btn.onclick = () => checkAnswer(btn, opt);
+            optionsDiv.appendChild(btn);
+        });
+    }
+
+    function checkAnswer(btn, opt) {
+        if (answered) return;
+        answered = true;
+        
+        const feedback = document.getElementById('feedback');
+        const correctOpt = vocabulary[currentWordIdx].options.find(o => o.correct);
+        const correctText = isNikud ? correctOpt.nikud : correctOpt.plain;
+
+        if (opt.correct) {
+            btn.classList.add('correct');
+            feedback.innerHTML = "✅ כל הכבוד! פירוש נכון";
+            feedback.style.color = "#2E7D32";
         } else {
-            document.getElementById('error').style.display = 'block';
-            document.getElementById('passCode').value = '';
+            btn.classList.add('wrong');
+            feedback.innerHTML = `❌ אופס... התשובה הנכונה היא: ${correctText}`;
+            feedback.style.color = "#C62828";
+        }
+        
+        document.getElementById('next-btn').style.display = 'block';
+    }
+
+    function nextWord() {
+        if (currentWordIdx < vocabulary.length - 1) {
+            currentWordIdx++;
+            initGame();
+        } else {
+            showFinishScreen();
         }
     }
 
-    // מאפשר לחיצה על Enter במקלדת כדי להיכנס
-    document.getElementById('passCode').addEventListener('keypress', function (e) {
-        if (e.key === 'Enter') {
-            checkPass();
-        }
-    });
+    function showFinishScreen() {
+        const container = document.getElementById('game-card');
+        container.innerHTML = `
+            <a href="penguins_index.html" class="home-btn">🏠</a>
+            <div style="padding: 20px;">
+                <h2 class="finish-title">כל הכבוד! 🎉</h2>
+                <p style="font-size: 1.5rem; margin-bottom: 30px; color: #444;">הצלחת לפרש את כל המילים בסיפור!</p>
+                <button class="option-btn" style="background-color: #1976D2; color: white; padding: 15px 50px;" onclick="location.reload()">
+                    שחק שוב 🔄
+                </button>
+            </div>
+        `;
+    }
+
+    function toggleNikud() {
+        isNikud = !isNikud;
+        initGame();
+    }
+
+    initGame();
 </script>
 
 </body>
